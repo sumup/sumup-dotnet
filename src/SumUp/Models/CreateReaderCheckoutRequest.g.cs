@@ -23,9 +23,6 @@ public sealed partial class CreateReaderCheckoutRequest
     /// <summary>Number of installments for the transaction. It may vary according to the merchant country. For example, in Brazil, the maximum number of installments is 12. Omit if the merchant country does not support installments. Otherwise, the checkout will be rejected.</summary>
     [JsonPropertyName("installments")]
     public int? Installments { get; set; }
-    /// <summary>The payment method type for the transaction. Defaults to card. Use pix to initiate a Pix QR-code payment flow on the device. Pix is only supported for Brazilian merchants; other merchants will receive a 422 error.</summary>
-    [JsonPropertyName("payment_type")]
-    public CreateReaderCheckoutRequestPaymentType? PaymentType { get; set; }
     /// <summary>Webhook URL to which the payment result will be sent. It must be a HTTPS url.</summary>
     [JsonPropertyName("return_url")]
     public string? ReturnUrl { get; set; }

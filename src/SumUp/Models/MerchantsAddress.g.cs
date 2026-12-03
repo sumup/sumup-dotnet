@@ -5,12 +5,18 @@ namespace SumUp;
 
 using System.Text.Json.Serialization;
 using System.Collections.Generic;
-/// <summary>An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, city is post_town. In the United States, the top-level administrative unit used in addresses is state, whereas in Chile it's region. Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored.</summary>
+/// <summary>An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, city is post_town. In the United States, the top-level administrative unit used in addresses is state, whereas in Chile it's region. Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored. The street can be given either as free-form street_address lines or as structured street_name, building_number and additional_address_lines. If both are given, they must agree. At most two street lines are supported in total. Addresses written with structured street fields are returned with both the structured fields and the composed street_address. Addresses written with only street_address are returned without structured fields. Locations don't support the structured street fields yet and reject them.</summary>
 public sealed partial class MerchantsAddress
 {
+    /// <summary>Further street lines after the street name and building number, for example an apartment. At most one line is supported.</summary>
+    [JsonPropertyName("additional_address_lines")]
+    public IEnumerable<string>? AdditionalAddressLines { get; set; }
     /// <summary>In Spain, an autonomous community is the first sub-national level of political and administrative division.</summary>
     [JsonPropertyName("autonomous_community")]
     public string? AutonomousCommunity { get; set; }
+    /// <summary>The building number of the address. It is not necessarily numeric, for example 12a or 12-14. Use S/N for addresses without a number. Requires street_name.</summary>
+    [JsonPropertyName("building_number")]
+    public string? BuildingNumber { get; set; }
     /// <summary>The city of the address.</summary>
     [JsonPropertyName("city")]
     public string? City { get; set; }
@@ -32,6 +38,9 @@ public sealed partial class MerchantsAddress
     /// <summary>A postal address in Ireland.</summary>
     [JsonPropertyName("eircode")]
     public string? Eircode { get; set; }
+    /// <summary>A locality represents a suburb or locality as used in postal addresses in Australia.</summary>
+    [JsonPropertyName("locality")]
+    public string? Locality { get; set; }
     /// <summary>A municipality is usually a single administrative division having corporate status and powers of self-government or jurisdiction as granted by national and regional laws to which it is subordinate. Used in countries such as Colombia.</summary>
     [JsonPropertyName("municipality")]
     public string? Municipality { get; set; }
@@ -55,6 +64,9 @@ public sealed partial class MerchantsAddress
     public string? State { get; set; }
     [JsonPropertyName("street_address")]
     public IEnumerable<string>? StreetAddress { get; set; }
+    /// <summary>The name of the street, without the building number. Required when building_number or additional_address_lines is set. Together with the building number and separator, the composed street line must fit the 100 character database column.</summary>
+    [JsonPropertyName("street_name")]
+    public string? StreetName { get; set; }
     /// <summary>A US system of postal codes used by the United States Postal Service (USPS).</summary>
     [JsonPropertyName("zip_code")]
     public string? ZipCode { get; set; }
