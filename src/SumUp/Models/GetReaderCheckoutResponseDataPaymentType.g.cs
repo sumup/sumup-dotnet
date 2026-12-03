@@ -11,6 +11,4 @@ public enum GetReaderCheckoutResponseDataPaymentType
 {
     [EnumMember(Value = "card")]
     Card,
-    [EnumMember(Value = "pix")]
-    Pix,
 }

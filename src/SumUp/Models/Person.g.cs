@@ -7,12 +7,15 @@ using System.Text.Json.Serialization;
 using System.Collections.Generic;
 public sealed partial class Person
 {
-    /// <summary>An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, city is post_town. In the United States, the top-level administrative unit used in addresses is state, whereas in Chile it's region. Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored.</summary>
+    /// <summary>An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, city is post_town. In the United States, the top-level administrative unit used in addresses is state, whereas in Chile it's region. Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored. The street can be given either as free-form street_address lines or as structured street_name, building_number and additional_address_lines. If both are given, they must agree. At most two street lines are supported in total. Addresses written with structured street fields are returned with both the structured fields and the composed street_address. Addresses written with only street_address are returned without structured fields. Locations don't support the structured street fields yet and reject them.</summary>
     [JsonPropertyName("address")]
     public MerchantsAddress? Address { get; set; }
-    /// <summary>The date of birth of the individual, represented as an ISO 8601:2004 [ISO8601‑2004] YYYY-MM-DD format.</summary>
+    /// <summary>Object metadata of a Company or a Person, readable by all clients. Updating Attributes only adds or replaces the keys included in the request. Keys that are not included are left unchanged. The public Merchants API doesn't return the business_explanation Company attribute.</summary>
+    [JsonPropertyName("attributes")]
+    public MerchantsAttributes? Attributes { get; set; }
+    /// <summary>The date of birth of the individual as an ISO 8601 calendar date. Reduced precision is accepted: YYYY-MM-DD, YYYY-MM, or YYYY.</summary>
     [JsonPropertyName("birthdate")]
-    public DateOnly? Birthdate { get; set; }
+    public string? Birthdate { get; set; }
     /// <summary>Reflects the status of changes submitted through the PATCH endpoints for the Merchant or Persons. If some changes have not been applied yet, the status will be pending. If all changes have been applied, the status done. The status is only returned after write operations or on read endpoints when the version query parameter is provided.</summary>
     [JsonPropertyName("change_status")]
     [JsonInclude]

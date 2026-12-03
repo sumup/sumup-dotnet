@@ -11,7 +11,7 @@ public sealed partial class Company
     /// <summary>The company's primary address.</summary>
     [JsonPropertyName("address")]
     public MerchantsAddress? Address { get; set; }
-    /// <summary>Object metadata which should only be writable for internal applications, and readable by all clients. Warning: Updating Attributes will overwrite the existing data. Make sure to always include the complete JSON object.</summary>
+    /// <summary>Object metadata of a Company or a Person, readable by all clients. Updating Attributes only adds or replaces the keys included in the request. Keys that are not included are left unchanged. The public Merchants API doesn't return the business_explanation Company attribute.</summary>
     [JsonPropertyName("attributes")]
     public MerchantsAttributes? Attributes { get; set; }
     /// <summary>A list of country-specific company identifiers.</summary>
