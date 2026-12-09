@@ -13,6 +13,9 @@ public sealed partial class ProcessCheckout
     /// <summary>Required when payment type is card. Details of the payment card.</summary>
     [JsonPropertyName("card")]
     public Card? Card { get; set; }
+    /// <summary>Describes how a saved card is charged. Use it together with token and customer_id. If omitted, the payment is processed as merchant-initiated with unscheduled usage.</summary>
+    [JsonPropertyName("credentials_on_file")]
+    public CredentialsOnFile? CredentialsOnFile { get; set; }
     /// <summary>Customer identifier associated with the saved payment instrument. Required when token is provided.</summary>
     [JsonPropertyName("customer_id")]
     public string? CustomerId { get; set; }
