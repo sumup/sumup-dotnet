@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.1](https://github.com/sumup/sumup-dotnet/compare/v0.1.0...v0.1.1) (2026-12-09)
+
+
+### Features
+
+* trusted publishing setup ([#244](https://github.com/sumup/sumup-dotnet/issues/244)) ([3d08d27](https://github.com/sumup/sumup-dotnet/commit/3d08d2766789e1f3f344b673cd078f0d2debdd54))
+
+
+### Chores
+
+* cleanup release workflow after republish ([009ba56](https://github.com/sumup/sumup-dotnet/commit/009ba56747e685d20a34917253f7e68348c497ce))
+
 ## [0.1.0](https://github.com/sumup/sumup-dotnet/compare/v0.0.24...v0.1.0) (2026-12-09)
 
 
