@@ -3,12 +3,6 @@ name: Release
 on:
   release:
     types: [published]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Published stable release tag to retry
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -17,36 +11,9 @@ jobs:
   validate:
     name: Validate Release
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
-    outputs:
-      sha: ${{ steps.commit.outputs.sha }}
+    if: '!github.event.release.prerelease'
     steps:
-      - name: Verify release tag for retry
-        if: github.event_name == 'workflow_dispatch'
-        id: retry
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.tag }}
-        run: |
-          tag=$(gh release view --repo "$GITHUB_REPOSITORY" \
-            --json tagName,isDraft,isPrerelease \
-            --jq 'select(.isDraft == false and .isPrerelease == false) | .tagName' \
-            -- "$RELEASE_TAG")
-          if [[ -z "$tag" || "$tag" != "$RELEASE_TAG" ]]; then
-            echo 'Select a published stable release tag.' >&2
-            exit 1
-          fi
-          printf 'ref=refs/tags/%s\n' "$tag" >> "$GITHUB_OUTPUT"
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ steps.retry.outputs.ref || github.sha }}
-
-      - name: Record release commit
-        id: commit
-        run: |
-          sha=$(git rev-parse HEAD)
-          printf 'sha=%s\n' "$sha" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -84,8 +51,6 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ needs.validate.outputs.sha }}
 
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
