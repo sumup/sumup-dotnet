@@ -9,7 +9,7 @@ public sealed partial class Location
 {
     /// <summary>Physical address of the Location.</summary>
     [JsonPropertyName("address")]
-    public MerchantsAddress Address { get; set; } = default!;
+    public Address Address { get; set; } = default!;
     /// <summary>Customer-facing business name used at the Location.</summary>
     [JsonPropertyName("business_name")]
     public string? BusinessName { get; set; }

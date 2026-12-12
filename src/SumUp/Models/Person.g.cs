@@ -9,7 +9,7 @@ public sealed partial class Person
 {
     /// <summary>An address somewhere in the world. The address fields used depend on the country conventions. For example, in Great Britain, city is post_town. In the United States, the top-level administrative unit used in addresses is state, whereas in Chile it's region. Whether an address is valid or not depends on whether the locally required fields are present. Fields not supported in a country will be ignored. The street can be given either as free-form street_address lines or as structured street_name, building_number and additional_address_lines. If both are given, they must agree. At most two street lines are supported in total. Addresses written with structured street fields are returned with both the structured fields and the composed street_address. Addresses written with only street_address are returned without structured fields. Locations don't support the structured street fields yet and reject them.</summary>
     [JsonPropertyName("address")]
-    public MerchantsAddress? Address { get; set; }
+    public Address? Address { get; set; }
     /// <summary>Object metadata of a Company or a Person, readable by all clients. Updating Attributes only adds or replaces the keys included in the request. Keys that are not included are left unchanged. The public Merchants API doesn't return the business_explanation Company attribute.</summary>
     [JsonPropertyName("attributes")]
     public MerchantsAttributes? Attributes { get; set; }
@@ -38,7 +38,7 @@ public sealed partial class Person
     public string Id { get; private set; } = default!;
     /// <summary>A list of country-specific personal identifiers.</summary>
     [JsonPropertyName("identifiers")]
-    public IEnumerable<MerchantsPersonalIdentifiersItem>? Identifiers { get; set; }
+    public IEnumerable<PersonalIdentifier>? Identifiers { get; set; }
     /// <summary>The Person's nationality. May be an ISO3166-1 alpha-2 country code, but legacy data may not conform to this standard.</summary>
     [JsonPropertyName("nationality")]
     public string? Nationality { get; set; }
