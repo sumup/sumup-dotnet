@@ -4,7 +4,7 @@
 namespace SumUp;
 
 using System.Text.Json.Serialization;
-public sealed partial class MerchantsPersonalIdentifiersItem
+public sealed partial class PersonalIdentifier
 {
     /// <summary>The unique reference for the personal identifier type as defined in the country SDK.</summary>
     [JsonPropertyName("ref")]

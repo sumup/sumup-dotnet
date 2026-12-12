@@ -10,7 +10,7 @@ public sealed partial class Company
 {
     /// <summary>The company's primary address.</summary>
     [JsonPropertyName("address")]
-    public MerchantsAddress? Address { get; set; }
+    public Address? Address { get; set; }
     /// <summary>Object metadata of a Company or a Person, readable by all clients. Updating Attributes only adds or replaces the keys included in the request. Keys that are not included are left unchanged. The public Merchants API doesn't return the business_explanation Company attribute.</summary>
     [JsonPropertyName("attributes")]
     public MerchantsAttributes? Attributes { get; set; }
@@ -31,7 +31,7 @@ public sealed partial class Company
     public string? PhoneNumber { get; set; }
     /// <summary>A trading address is where your suppliers, banks or customers send you correspondence to. Trading address can be different to the company's registered address (address).</summary>
     [JsonPropertyName("trading_address")]
-    public MerchantsAddress? TradingAddress { get; set; }
+    public Address? TradingAddress { get; set; }
     /// <summary>HTTP(S) URL of the company's website.</summary>
     [JsonPropertyName("website")]
     public string? Website { get; set; }
