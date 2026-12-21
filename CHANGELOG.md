@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.2](https://github.com/sumup/sumup-dotnet/compare/v0.1.1...v0.1.2) (2026-12-21)
+
+
+### Chores
+
+* **deps:** Bump github.com/pb33f/libopenapi in /codegen ([#253](https://github.com/sumup/sumup-dotnet/issues/253)) ([c23af6b](https://github.com/sumup/sumup-dotnet/commit/c23af6bbf154a30717073876dfa17ac16355dd05))
+* **deps:** Bump googleapis/release-please-action from 5.0.0 to 5.0.2 ([#254](https://github.com/sumup/sumup-dotnet/issues/254)) ([b0a8947](https://github.com/sumup/sumup-dotnet/commit/b0a8947fba0c0fbe9c477b60f38dd3bd3c15b213))
+* **deps:** Bump Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 ([#255](https://github.com/sumup/sumup-dotnet/issues/255)) ([116766b](https://github.com/sumup/sumup-dotnet/commit/116766b8eb2eeadd3ff8ac01c9968da09ee34043))
+* **deps:** Bump reviewdog/action-actionlint from 1.85.0 to 1.85.1 ([#252](https://github.com/sumup/sumup-dotnet/issues/252)) ([fc0478f](https://github.com/sumup/sumup-dotnet/commit/fc0478f9d0f92babc2395c16b013702536ea99c1))
+
 ## [0.1.1](https://github.com/sumup/sumup-dotnet/compare/v0.1.0...v0.1.1) (2026-12-13)
 
 
