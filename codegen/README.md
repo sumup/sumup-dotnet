@@ -36,7 +36,7 @@ just generate-codesamples /tmp/dotnet.json
 
 The catalog is generated from the same OpenAPI model and SDK method signatures as the client. Every emitted program is compiled against the current SDK by the codegen test suite.
 
-Each webhook sample uses the POST operation ID as its ID and includes the event name in `eventType` instead of a request `path`. It shows which event to select in the SumUp Dashboard and how to register a callback for it.
+Each webhook sample uses the POST operation ID as its ID and includes the event name in `eventType` instead of a request `path`. It shows how to register a callback for the event.
 
 The equivalent direct command is:
 

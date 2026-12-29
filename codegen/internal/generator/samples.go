@@ -121,7 +121,6 @@ func (g *Generator) Samples(doc *v3.Document, sdkVersion string) (*SampleCatalog
 using System.Threading.Tasks;
 using %[1]s;
 
-// Select %[3]s under Event destinations in the SumUp Dashboard.
 public static class %[2]sWebhookExample
 {
     public static EventsHandler CreateHandler(SumUpClient client)
@@ -137,7 +136,7 @@ public static class %[2]sWebhookExample
         return events;
     }
 }
-`, g.config.Namespace, event.Name, event.EventType)
+`, g.config.Namespace, event.Name)
 		samples = append(samples, Sample{
 			ID:          event.OperationID,
 			OperationID: event.OperationID,
