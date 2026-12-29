@@ -16,10 +16,11 @@ import (
 )
 
 type eventTemplateData struct {
+	OperationID, EventType                            string
 	Name, TypeLiteral, TypeMember, Model, Description string
 }
 
-func (g *Generator) renderEvents(t *template.Template, doc *v3.Document) error {
+func (g *Generator) collectEvents(doc *v3.Document) ([]eventTemplateData, error) {
 	events := []eventTemplateData{}
 	if doc.Webhooks != nil {
 		for eventType, path := range doc.Webhooks.FromOldest() {
@@ -31,23 +32,39 @@ func (g *Generator) renderEvents(t *template.Template, doc *v3.Document) error {
 				Ref string `yaml:"$ref"`
 			}
 			if op.Extensions == nil || op.Extensions.GetOrZero("x-object") == nil {
-				return fmt.Errorf("event %s: missing x-object", eventType)
+				return nil, fmt.Errorf("event %s: missing x-object", eventType)
 			}
 			if err := op.Extensions.GetOrZero("x-object").Decode(&object); err != nil {
-				return fmt.Errorf("event %s: decode x-object: %w", eventType, err)
+				return nil, fmt.Errorf("event %s: decode x-object: %w", eventType, err)
 			}
 			model, ok := g.schemaTypes[componentName(object.Ref)]
 			if !strings.HasPrefix(object.Ref, "#/components/schemas/") || !ok || model.Kind != schemaKindObject {
-				return fmt.Errorf("event %s: invalid object reference %q", eventType, object.Ref)
+				return nil, fmt.Errorf("event %s: invalid object reference %q", eventType, object.Ref)
 			}
 			name := naming.PascalIdentifier(strings.TrimSuffix(op.OperationId, "Webhook"))
 			if name == "" {
-				return fmt.Errorf("event %s: missing operation ID", eventType)
+				return nil, fmt.Errorf("event %s: missing operation ID", eventType)
 			}
-			events = append(events, eventTemplateData{name, strconv.Quote(eventType), naming.PascalIdentifier(eventType), model.TypeName, sanitizeText(op.Description)})
+			events = append(events, eventTemplateData{
+				OperationID: op.OperationId,
+				EventType:   eventType,
+				Name:        name,
+				TypeLiteral: strconv.Quote(eventType),
+				TypeMember:  naming.PascalIdentifier(eventType),
+				Model:       model.TypeName,
+				Description: sanitizeText(op.Description),
+			})
 		}
 	}
 	slices.SortFunc(events, func(a, b eventTemplateData) int { return cmp.Compare(a.TypeLiteral, b.TypeLiteral) })
+	return events, nil
+}
+
+func (g *Generator) renderEvents(t *template.Template, doc *v3.Document) error {
+	events, err := g.collectEvents(doc)
+	if err != nil {
+		return err
+	}
 	var output bytes.Buffer
 	data := struct {
 		Namespace string

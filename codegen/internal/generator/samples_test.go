@@ -48,9 +48,15 @@ func TestSamples(t *testing.T) {
 		if strings.Contains(sample.Source, "JsonSerializer.Deserialize") {
 			t.Errorf("sample %q deserializes its request instead of constructing it", sample.ID)
 		}
-		if !strings.Contains(sample.Source, "public static async Task Main()") {
+		if sample.EventType == "" && !strings.Contains(sample.Source, "public static async Task Main()") {
 			t.Errorf("sample %q is not a complete program", sample.ID)
 		}
+	}
+
+	paid := sampleByID(t, catalog.Samples, "CheckoutPaidWebhook")
+	if paid.OperationID != paid.ID || paid.EventType != "checkouts.paid" || paid.Path != "" || paid.HTTPMethod != "POST" ||
+		!strings.Contains(paid.Source, "events.OnCheckoutPaid(") {
+		t.Fatalf("unexpected webhook sample: %+v", paid)
 	}
 
 	createCheckout := sampleByID(t, catalog.Samples, "CreateCheckout.HostedCheckout")
