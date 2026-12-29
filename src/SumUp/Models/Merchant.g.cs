@@ -12,7 +12,7 @@ public sealed partial class Merchant
     /// <summary>A user-facing small-format logo for use in dashboards and other user-facing applications. For customer-facing branding see merchant.business_profile.branding.</summary>
     [JsonPropertyName("avatar")]
     public string? Avatar { get; set; }
-    /// <summary>Business information about the merchant. This information will be visible to the merchant's customers.</summary>
+    /// <summary>A Merchant's _public_ profile intended to be used for their customers. The information has no regulatory relevance and is voluntarily provided by Users for their Merchant.</summary>
     [JsonPropertyName("business_profile")]
     public BusinessProfile? BusinessProfile { get; set; }
     /// <summary>The business type. * sole_trader: The business is run by an self-employed individual. * company: The business is run as a company with one or more shareholders * partnership: The business is run as a company with two or more shareholders that can be also other legal entities * non_profit: The business is run as a nonprofit organization that operates for public or social benefit * government_entity: The business is state owned and operated</summary>
