@@ -11,10 +11,16 @@ using System.Text.Json.Serialization;
 [JsonConverter(typeof(EventObjectType.Converter))]
 public readonly record struct EventObjectType(string Value)
 {
+    /// <summary>The <c>checkout</c> value.</summary>
+    public static EventObjectType Checkout { get; } = new("checkout");
     /// <summary>The <c>member</c> value.</summary>
     public static EventObjectType Member { get; } = new("member");
     /// <summary>The <c>reader</c> value.</summary>
     public static EventObjectType Reader { get; } = new("reader");
+    /// <summary>The <c>role</c> value.</summary>
+    public static EventObjectType Role { get; } = new("role");
+    /// <summary>The <c>sale</c> value.</summary>
+    public static EventObjectType Sale { get; } = new("sale");
 
     /// <inheritdoc />
     public override string ToString() => Value ?? "";
