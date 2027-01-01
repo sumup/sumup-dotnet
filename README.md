@@ -100,11 +100,11 @@ var readerCheckout = await client.Readers.Checkouts.CreateAsync(
 Console.WriteLine($"Reader checkout created: {readerCheckout.Data?.Data?.ClientTransactionId}");
 ```
 
-### API deprecation warnings
+### Logging
 
-When a response includes a valid `Deprecation` or `Sunset` date, the client warns through `Console.Error` once per operation. It warns again if the dates or links change. The notice includes the OpenAPI operation ID, available dates, and any replacement and documentation links.
+SDK logging is off by default. Set `SumUpClientOptions.Logger` to your application's `Microsoft.Extensions.Logging.ILogger`, for example `new SumUpClient(new SumUpClientOptions { Logger = logger })`.
 
-Set `SumUpClientOptions.DeprecationHandler` to `null` to disable warnings, or assign a callback such as `notice => logger.LogWarning("{Notice}", notice)` to handle them yourself.
+Each response with a valid `Deprecation` or `Sunset` date produces a `sumup.api.deprecation` warning when logging is enabled. The warning includes the operation ID, available dates, and any replacement and documentation links. Use your logger to filter or limit repeated warnings.
 
 ### Handling errors
 

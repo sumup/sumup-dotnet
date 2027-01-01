@@ -5,8 +5,7 @@ using System.Text.RegularExpressions;
 namespace SumUp;
 
 /// <summary>Dates and links advertised by an API operation. Missing fields are null.</summary>
-public sealed record DeprecationNotice(
-    string OperationId,
+internal sealed record DeprecationNotice(
     DateTimeOffset? DeprecatedAt,
     DateTimeOffset? SunsetAt,
     string? SuccessorVersion,
@@ -14,7 +13,7 @@ public sealed record DeprecationNotice(
 {
     private static readonly Regex Link = new(@"<([^<>\s]+)>\s*;\s*rel=""(successor-version|deprecation)""");
 
-    internal static DeprecationNotice? Parse(string operationId, HttpResponseHeaders headers)
+    internal static DeprecationNotice? Parse(HttpResponseHeaders headers)
     {
         DateTimeOffset? deprecatedAt = null;
         if (headers.TryGetValues("Deprecation", out var dates) &&
@@ -55,6 +54,6 @@ public sealed record DeprecationNotice(
                 }
             }
         }
-        return new DeprecationNotice(operationId, deprecatedAt, sunsetAt, successor, documentation);
+        return new DeprecationNotice(deprecatedAt, sunsetAt, successor, documentation);
     }
 }

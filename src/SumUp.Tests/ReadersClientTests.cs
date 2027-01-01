@@ -7,6 +7,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 using Xunit;
 
 namespace SumUp.Tests;
@@ -46,9 +47,9 @@ public class ReadersClientTests
     """;
 
     [Fact]
-    public async Task List_ReportsDeprecationsAcrossSyncAndAsyncRequests()
+    public async Task List_LogsEachSyncAndAsyncResponseWhenConfigured()
     {
-        var notices = new List<DeprecationNotice>();
+        var logger = new RecordingLogger();
         var headers = new Dictionary<string, string> { ["Deprecation"] = "invalid" };
         using var httpClient = new HttpClient(new RecordingHttpMessageHandler(_ =>
         {
@@ -66,29 +67,45 @@ public class ReadersClientTests
         {
             HttpClient = httpClient,
             AccessToken = "test-token",
-            DeprecationHandler = notice =>
-            {
-                notices.Add(notice);
-                throw new InvalidOperationException("logger unavailable");
-            }
         });
 
+        Assert.Null(client.Options.Logger);
+        client.Options.Logger = logger;
         client.Readers.List("first");
         headers["Deprecation"] = "@1798761600";
         headers["Link"] = "</next>; rel=\"next\", </v2>; rel=\"successor-version\", </guide>; rel=\"deprecation\"";
         client.Readers.List("second");
         await client.Readers.ListAsync("third");
-        Assert.Equal(new DeprecationNotice("ListReaders", DateTimeOffset.FromUnixTimeSeconds(1798761600), null, "/v2", "/guide"), Assert.Single(notices));
+        Assert.Equal(2, logger.Messages.Count);
+        Assert.Equal(logger.Messages[0], logger.Messages[1]);
+        Assert.Contains("ListReaders", logger.Messages[0]);
+        Assert.Contains("2027-01-01", logger.Messages[0]);
+        Assert.Contains("/v2", logger.Messages[0]);
+        Assert.Contains("/guide", logger.Messages[0]);
 
         headers["Sunset"] = "Thu, 01 Jul 2027 00:00:00 GMT";
         await client.Readers.ListAsync("fourth");
-        Assert.Equal(2, notices.Count);
-        Assert.Equal(new DateTimeOffset(2027, 7, 1, 0, 0, 0, TimeSpan.Zero), notices[1].SunsetAt);
+        Assert.Contains("2027-07-01", logger.Messages[2]);
 
-        client.Options.DeprecationHandler = null;
-        headers.Remove("Sunset");
+        client.Options.Logger = null;
         client.Readers.List("fifth");
-        Assert.Equal(2, notices.Count);
+        Assert.Equal(3, logger.Messages.Count);
+    }
+
+    private sealed class RecordingLogger : ILogger
+    {
+        public List<string> Messages { get; } = new();
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            if (logLevel == LogLevel.Warning && eventId.Name == "sumup.api.deprecation")
+            {
+                Messages.Add(formatter(state, exception));
+            }
+            throw new InvalidOperationException("logger unavailable");
+        }
     }
 
     [Fact]

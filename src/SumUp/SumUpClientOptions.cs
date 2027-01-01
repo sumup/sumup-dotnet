@@ -2,6 +2,7 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 
 namespace SumUp;
 
@@ -38,10 +39,9 @@ public sealed class SumUpClientOptions
     public string UserAgent { get; set; } = PackageInfo.UserAgent;
 
     /// <summary>
-    /// Handles API deprecation notices. Defaults to standard error. Set to null to disable warnings.
+    /// Gets or sets the SDK logger. Logging is disabled by default.
     /// </summary>
-    public Action<DeprecationNotice>? DeprecationHandler { get; set; } =
-        notice => Console.Error.WriteLine($"SumUp API deprecation: {notice}");
+    public ILogger? Logger { get; set; }
 
     /// <summary>
     /// Supply a custom <see cref="HttpClient"/> instance when you need to control its lifecycle (for DI scenarios).
