@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.1.2](https://github.com/sumup/sumup-dotnet/compare/v0.1.1...v0.1.2) (2027-01-01)
+
+
+### Features
+
+* add opt-in SDK logging for API deprecations ([#266](https://github.com/sumup/sumup-dotnet/issues/266)) ([f69ed4d](https://github.com/sumup/sumup-dotnet/commit/f69ed4d6ce52c74300af15b485e084bb55bf3a8d))
+* **codegen:** generate webhook handler samples for the developer portal ([#263](https://github.com/sumup/sumup-dotnet/issues/263)) ([ccdeab8](https://github.com/sumup/sumup-dotnet/commit/ccdeab8534752e988d59441ee3a6995be5935740))
+* **codegen:** include deprecation details in operation docs ([#267](https://github.com/sumup/sumup-dotnet/issues/267)) ([406b411](https://github.com/sumup/sumup-dotnet/commit/406b411b5296a273bd7354af6f18c51e427861dd))
+
+
+### Chores
+
+* **deps:** Bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#257](https://github.com/sumup/sumup-dotnet/issues/257)) ([a8d2c8e](https://github.com/sumup/sumup-dotnet/commit/a8d2c8ec6ee3fb7190db7d63fe0c9ffd19932ff8))
+* **deps:** Bump github.com/pb33f/libopenapi in /codegen ([#253](https://github.com/sumup/sumup-dotnet/issues/253)) ([c23af6b](https://github.com/sumup/sumup-dotnet/commit/c23af6bbf154a30717073876dfa17ac16355dd05))
+* **deps:** Bump github.com/pb33f/libopenapi in /codegen ([#258](https://github.com/sumup/sumup-dotnet/issues/258)) ([b4b6b33](https://github.com/sumup/sumup-dotnet/commit/b4b6b33ac52b57937d80675464a4401f60a3fda3))
+* **deps:** Bump golangci/golangci-lint-action from 9.3.0 to 10.0.0 ([#260](https://github.com/sumup/sumup-dotnet/issues/260)) ([9212aa9](https://github.com/sumup/sumup-dotnet/commit/9212aa96899d16f25a31735892e2d0d67e919cb1))
+* **deps:** Bump googleapis/release-please-action from 5.0.0 to 5.0.2 ([#254](https://github.com/sumup/sumup-dotnet/issues/254)) ([b0a8947](https://github.com/sumup/sumup-dotnet/commit/b0a8947fba0c0fbe9c477b60f38dd3bd3c15b213))
+* **deps:** Bump googleapis/release-please-action from 5.0.3 to 5.0.4 ([#261](https://github.com/sumup/sumup-dotnet/issues/261)) ([bf7f3d2](https://github.com/sumup/sumup-dotnet/commit/bf7f3d2e374af2023df5e0d0eb1b24ba86022723))
+* **deps:** Bump Microsoft.NET.Test.Sdk from 18.12.0 to 18.13.0 ([#255](https://github.com/sumup/sumup-dotnet/issues/255)) ([116766b](https://github.com/sumup/sumup-dotnet/commit/116766b8eb2eeadd3ff8ac01c9968da09ee34043))
+* **deps:** Bump reviewdog/action-actionlint from 1.85.0 to 1.85.1 ([#252](https://github.com/sumup/sumup-dotnet/issues/252)) ([fc0478f](https://github.com/sumup/sumup-dotnet/commit/fc0478f9d0f92babc2395c16b013702536ea99c1))
+* **deps:** Bump reviewdog/action-actionlint from 1.85.1 to 1.85.3 ([#259](https://github.com/sumup/sumup-dotnet/issues/259)) ([ddc92b5](https://github.com/sumup/sumup-dotnet/commit/ddc92b50db856c7b4fe29b669c4865f99e87d713))
+* synced file(s) with sumup/apis ([#262](https://github.com/sumup/sumup-dotnet/issues/262)) ([044748c](https://github.com/sumup/sumup-dotnet/commit/044748c8266b8e9fc8b270052bc17b7d28fd4833))
+* synced file(s) with sumup/apis ([#265](https://github.com/sumup/sumup-dotnet/issues/265)) ([2b278ea](https://github.com/sumup/sumup-dotnet/commit/2b278eabf1af3c8b62138cc4a92acdae01fc652e))
+
+
+### Documentation
+
+* **codegen:** remove Dashboard instructions from webhook samples ([#264](https://github.com/sumup/sumup-dotnet/issues/264)) ([06e6a21](https://github.com/sumup/sumup-dotnet/commit/06e6a2150f9777fc5b04c7fd334d4de650ff0ede))
+
+
+### Refactors
+
+* **codegen:** use x-deprecation for deprecation guidance ([#268](https://github.com/sumup/sumup-dotnet/issues/268)) ([fce86bd](https://github.com/sumup/sumup-dotnet/commit/fce86bd4a307078426dc553aba61cf7e1cdf5a43))
+
 ## [0.1.1](https://github.com/sumup/sumup-dotnet/compare/v0.1.0...v0.1.1) (2026-12-13)
 
 
