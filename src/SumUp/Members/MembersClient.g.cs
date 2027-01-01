@@ -52,6 +52,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("CreateMerchantMember", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -116,6 +117,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("CreateMerchantMember", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -177,6 +179,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("DeleteMerchantMember", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -231,6 +234,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("DeleteMerchantMember", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -285,6 +289,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("GetMerchantMember", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -336,6 +341,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("GetMerchantMember", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -394,6 +400,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("ListMerchantMembers", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -452,6 +459,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("ListMerchantMembers", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -508,6 +516,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("UpdateMerchantMember", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -579,6 +588,7 @@ public sealed partial class MembersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("UpdateMerchantMember", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

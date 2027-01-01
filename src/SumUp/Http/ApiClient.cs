@@ -13,6 +13,7 @@ internal sealed class ApiClient
 {
     private readonly HttpClient _httpClient;
     private readonly SumUpClientOptions _options;
+    private readonly Dictionary<string, DeprecationNotice> _notices = new();
     private readonly JsonSerializerOptions _serializerOptions;
 
     internal HttpClient HttpClient => _httpClient;
@@ -27,6 +28,33 @@ internal sealed class ApiClient
         {
             PropertyNameCaseInsensitive = true
         };
+    }
+
+    internal void ReportDeprecation(string operationId, HttpResponseHeaders headers)
+    {
+        var handler = _options.DeprecationHandler;
+        if (handler is null || DeprecationNotice.Parse(operationId, headers) is not { } notice)
+        {
+            return;
+        }
+
+        lock (_notices)
+        {
+            if (_notices.TryGetValue(operationId, out var previous) && previous == notice)
+            {
+                return;
+            }
+            _notices[operationId] = notice;
+        }
+
+        try
+        {
+            handler(notice);
+        }
+        catch (Exception)
+        {
+            // Diagnostics must not interrupt payments or mask API errors.
+        }
     }
 
     internal HttpRequestMessage CreateRequest(HttpMethod method, string pathTemplate, Action<RequestBuilder>? configure = null)

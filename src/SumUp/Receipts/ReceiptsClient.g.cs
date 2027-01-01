@@ -50,6 +50,7 @@ public sealed partial class ReceiptsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("GetReceipt", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -113,6 +114,7 @@ public sealed partial class ReceiptsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("GetReceipt", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

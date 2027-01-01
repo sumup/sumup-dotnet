@@ -51,6 +51,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("CreateMerchantRole", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -110,6 +111,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("CreateMerchantRole", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -166,6 +168,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("DeleteMerchantRole", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -220,6 +223,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("DeleteMerchantRole", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -274,6 +278,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("GetMerchantRole", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -325,6 +330,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("GetMerchantRole", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -374,6 +380,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("ListMerchantRoles", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -423,6 +430,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("ListMerchantRoles", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -479,6 +487,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation("UpdateMerchantRole", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -540,6 +549,7 @@ public sealed partial class RolesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation("UpdateMerchantRole", response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

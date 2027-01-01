@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net;
@@ -43,6 +44,52 @@ public class ReadersClientTests
       ]
     }
     """;
+
+    [Fact]
+    public async Task List_ReportsDeprecationsAcrossSyncAndAsyncRequests()
+    {
+        var notices = new List<DeprecationNotice>();
+        var headers = new Dictionary<string, string> { ["Deprecation"] = "invalid" };
+        using var httpClient = new HttpClient(new RecordingHttpMessageHandler(_ =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(ReadersListResponseBody, Encoding.UTF8, "application/json")
+            };
+            foreach (var header in headers)
+            {
+                response.Headers.Add(header.Key, header.Value);
+            }
+            return response;
+        }));
+        using var client = new SumUpClient(new SumUpClientOptions
+        {
+            HttpClient = httpClient,
+            AccessToken = "test-token",
+            DeprecationHandler = notice =>
+            {
+                notices.Add(notice);
+                throw new InvalidOperationException("logger unavailable");
+            }
+        });
+
+        client.Readers.List("first");
+        headers["Deprecation"] = "@1798761600";
+        headers["Link"] = "</next>; rel=\"next\", </v2>; rel=\"successor-version\", </guide>; rel=\"deprecation\"";
+        client.Readers.List("second");
+        await client.Readers.ListAsync("third");
+        Assert.Equal(new DeprecationNotice("ListReaders", DateTimeOffset.FromUnixTimeSeconds(1798761600), null, "/v2", "/guide"), Assert.Single(notices));
+
+        headers["Sunset"] = "Thu, 01 Jul 2027 00:00:00 GMT";
+        await client.Readers.ListAsync("fourth");
+        Assert.Equal(2, notices.Count);
+        Assert.Equal(new DateTimeOffset(2027, 7, 1, 0, 0, 0, TimeSpan.Zero), notices[1].SunsetAt);
+
+        client.Options.DeprecationHandler = null;
+        headers.Remove("Sunset");
+        client.Readers.List("fifth");
+        Assert.Equal(2, notices.Count);
+    }
 
     [Fact]
     public async Task ListAsync_ParsesItemsResponse()

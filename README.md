@@ -100,6 +100,12 @@ var readerCheckout = await client.Readers.Checkouts.CreateAsync(
 Console.WriteLine($"Reader checkout created: {readerCheckout.Data?.Data?.ClientTransactionId}");
 ```
 
+### API deprecation warnings
+
+When a response includes a valid `Deprecation` or `Sunset` date, the client warns through `Console.Error` once per operation. It warns again if the dates or links change. The notice includes the OpenAPI operation ID, available dates, and any replacement and documentation links.
+
+Set `SumUpClientOptions.DeprecationHandler` to `null` to disable warnings, or assign a callback such as `notice => logger.LogWarning("{Notice}", notice)` to handle them yourself.
+
 ### Handling errors
 
 Catch `ApiException` to inspect an unsuccessful API response. Problem responses

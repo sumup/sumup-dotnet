@@ -38,6 +38,12 @@ public sealed class SumUpClientOptions
     public string UserAgent { get; set; } = PackageInfo.UserAgent;
 
     /// <summary>
+    /// Handles API deprecation notices. Defaults to standard error. Set to null to disable warnings.
+    /// </summary>
+    public Action<DeprecationNotice>? DeprecationHandler { get; set; } =
+        notice => Console.Error.WriteLine($"SumUp API deprecation: {notice}");
+
+    /// <summary>
     /// Supply a custom <see cref="HttpClient"/> instance when you need to control its lifecycle (for DI scenarios).
     /// </summary>
     public HttpClient? HttpClient { get; set; }
