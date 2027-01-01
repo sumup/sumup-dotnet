@@ -48,6 +48,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -114,6 +115,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -182,6 +184,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -250,6 +253,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -319,6 +323,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -388,6 +393,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

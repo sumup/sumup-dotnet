@@ -100,6 +100,28 @@ var readerCheckout = await client.Readers.Checkouts.CreateAsync(
 Console.WriteLine($"Reader checkout created: {readerCheckout.Data?.Data?.ClientTransactionId}");
 ```
 
+### Logging
+
+SDK logging is off by default. Set `SumUpClientOptions.Logger` to an `ILogger` from
+your application. If you have an `ILoggerFactory`, use the `SumUpClient` category
+to filter SDK messages separately.
+
+```csharp
+using Microsoft.Extensions.Logging;
+using SumUp;
+
+using var client = new SumUpClient(new SumUpClientOptions
+{
+    Logger = loggerFactory.CreateLogger<SumUpClient>()
+});
+```
+
+The SDK logs “SumUp API deprecation notice” at `LogLevel.Warning` for each response
+with a valid `Deprecation` or `Sunset` date. The structured fields are `DeprecatedAt`,
+`SunsetAt`, `SuccessorVersion`, and `Documentation`. Missing values are `null`.
+To suppress warnings for the example above, set the minimum level for
+`SumUp.SumUpClient` to `Error` in your application's logging configuration.
+
 ### Handling errors
 
 Catch `ApiException` to inspect an unsuccessful API response. Problem responses

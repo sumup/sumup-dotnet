@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 
 namespace SumUp.Http;
 
@@ -27,6 +28,26 @@ internal sealed class ApiClient
         {
             PropertyNameCaseInsensitive = true
         };
+    }
+
+    internal void ReportDeprecation(HttpResponseHeaders headers)
+    {
+        var logger = _options.Logger;
+        try
+        {
+            if (logger?.IsEnabled(LogLevel.Warning) != true || DeprecationNotice.Parse(headers) is not { } notice)
+            {
+                return;
+            }
+
+            logger.LogWarning(
+                "SumUp API deprecation notice. Deprecation date {DeprecatedAt:O}, sunset date {SunsetAt:O}, replacement {SuccessorVersion}, documentation {Documentation}",
+                notice.DeprecatedAt, notice.SunsetAt, notice.SuccessorVersion, notice.Documentation);
+        }
+        catch (Exception)
+        {
+            // Diagnostics must not interrupt payments or mask API errors.
+        }
     }
 
     internal HttpRequestMessage CreateRequest(HttpMethod method, string pathTemplate, Action<RequestBuilder>? configure = null)

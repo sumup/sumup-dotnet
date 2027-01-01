@@ -2,6 +2,7 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 
 namespace SumUp;
 
@@ -36,6 +37,11 @@ public sealed class SumUpClientOptions
     /// Gets or sets the user agent sent with every request.
     /// </summary>
     public string UserAgent { get; set; } = PackageInfo.UserAgent;
+
+    /// <summary>
+    /// Gets or sets the SDK logger. Logging is disabled by default.
+    /// </summary>
+    public ILogger? Logger { get; set; }
 
     /// <summary>
     /// Supply a custom <see cref="HttpClient"/> instance when you need to control its lifecycle (for DI scenarios).

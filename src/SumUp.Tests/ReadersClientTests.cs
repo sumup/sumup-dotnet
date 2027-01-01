@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net;
@@ -6,6 +7,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 using Xunit;
 
 namespace SumUp.Tests;
@@ -43,6 +45,81 @@ public class ReadersClientTests
       ]
     }
     """;
+
+    [Fact]
+    public async Task List_LogsEachSyncAndAsyncResponseWhenConfigured()
+    {
+        var logger = new RecordingLogger();
+        var headers = new Dictionary<string, string>();
+        using var httpClient = new HttpClient(new RecordingHttpMessageHandler(_ =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(ReadersListResponseBody, Encoding.UTF8, "application/json")
+            };
+            foreach (var header in headers)
+            {
+                response.Headers.Add(header.Key, header.Value);
+            }
+            return response;
+        }));
+        using var client = new SumUpClient(new SumUpClientOptions
+        {
+            HttpClient = httpClient,
+            AccessToken = "test-token",
+        });
+
+        Assert.Null(client.Options.Logger);
+        client.Options.Logger = logger;
+        foreach (var invalid in new[] { "invalid", "@+1798761600", "@0000001798761600" })
+        {
+            headers["Deprecation"] = invalid;
+            client.Readers.List("first");
+        }
+        Assert.Empty(logger.Messages);
+
+        headers["Deprecation"] = "@1798761600";
+        headers["Link"] = "</next>; rel=\"next\", </v2>; rel=\"successor-version\", </guide>; rel=\"deprecation\"";
+        client.Readers.List("second");
+        await client.Readers.ListAsync("third");
+        Assert.Equal(2, logger.Messages.Count);
+        Assert.Equal(logger.Messages[0], logger.Messages[1]);
+        Assert.StartsWith("SumUp API deprecation notice.", logger.Messages[0]);
+        Assert.DoesNotContain("second", logger.Messages[0]);
+        Assert.Contains("2027-01-01", logger.Messages[0]);
+        Assert.Contains("/v2", logger.Messages[0]);
+        Assert.Contains("/guide", logger.Messages[0]);
+
+        headers["Sunset"] = "Thu, 01 Jul 2027 00:00:00 GMT";
+        await client.Readers.ListAsync("fourth");
+        Assert.Contains("2027-07-01", logger.Messages[2]);
+
+        logger.MinimumLevel = LogLevel.Error;
+        await client.Readers.ListAsync("filtered");
+        Assert.Equal(3, logger.Messages.Count);
+
+        client.Options.Logger = null;
+        logger.MinimumLevel = LogLevel.Warning;
+        client.Readers.List("fifth");
+        Assert.Equal(3, logger.Messages.Count);
+    }
+
+    private sealed class RecordingLogger : ILogger
+    {
+        public List<string> Messages { get; } = new();
+        public LogLevel MinimumLevel { get; set; } = LogLevel.Warning;
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => logLevel >= MinimumLevel;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter)
+        {
+            if (logLevel == LogLevel.Warning)
+            {
+                Messages.Add(formatter(state, exception));
+            }
+            throw new InvalidOperationException("logger unavailable");
+        }
+    }
 
     [Fact]
     public async Task ListAsync_ParsesItemsResponse()

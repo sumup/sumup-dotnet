@@ -32,4 +32,8 @@
     <InternalsVisibleTo Include="SumUp.Tests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
+  </ItemGroup>
+
 </Project>
