@@ -13,7 +13,7 @@ func TestOperationDeprecationDocs(t *testing.T) {
         "openapi":"3.1.0", "info":{"title":"Test","version":"1"},
         "paths":{"/widgets":{
             "get":{"operationId":"listWidgets","tags":["Widgets"],"description":"Lists widgets.",
-                "deprecated":true,"x-deprecation-notice":"Old notice",
+                "deprecated":true,
                 "x-deprecation":{"date":"2027-01-01","sunset":"2027-07-01","description":"Move to <v2>.",
                     "successor-version":"/v2/widgets","documentation":"https://example.com/guide?a=1&b=2"},
                 "responses":{"204":{"description":"OK"}}},
@@ -33,13 +33,13 @@ func TestOperationDeprecationDocs(t *testing.T) {
 		t.Fatal(err)
 	}
 	source := string(data)
-	for _, want := range []string{"Lists widgets.", "Deprecated. Move to &lt;v2&gt;.", "Deprecation on 2027-01-01.", "Sunset on 2027-07-01.", "Use /v2/widgets instead.", "https://example.com/guide?a=1&amp;b=2", "Deprecated. Legacy notice", "/policy"} {
+	for _, want := range []string{"Lists widgets.", "Deprecated. Move to &lt;v2&gt;.", "Deprecation on 2027-01-01.", "Sunset on 2027-07-01.", "Use /v2/widgets instead.", "https://example.com/guide?a=1&amp;b=2", "/policy"} {
 		if strings.Count(source, want) < 2 {
 			t.Errorf("expected %q on both variants", want)
 		}
 	}
-	if strings.Contains(source, "Old notice") || strings.Count(source, "Deprecated.") != 4 {
-		t.Error("unexpected deprecation marker or duplicate notice")
+	if strings.Contains(source, "Legacy notice") || strings.Count(source, "Deprecated.") != 4 {
+		t.Error("unexpected deprecation marker or legacy notice")
 	}
 
 }
