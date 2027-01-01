@@ -5,6 +5,7 @@ import (
 	"embed"
 	"errors"
 	"fmt"
+	"html"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -753,6 +754,9 @@ func (g *Generator) buildOperation(path, method, methodName, clientName string, 
 
 	summary := sanitizeText(firstNonEmpty(op.Summary, fmt.Sprintf("%s %s", method, path)))
 	description := sanitizeText(op.Description)
+	if notice := deprecationNotice(op); notice != "" {
+		description += "<para>" + notice + "</para>"
+	}
 	usesCollections := hasCollections(pathParams) || hasCollections(queryParams) || hasCollections(headerParams)
 	if body != nil && body.IsCollection {
 		usesCollections = true
@@ -1272,6 +1276,35 @@ func (g *Generator) operationBaseName(method, path string, op *v3.Operation) str
 		return op.OperationId
 	}
 	return generateOperationName(method, path)
+}
+
+func deprecationNotice(op *v3.Operation) string {
+	var details map[string]string
+	if op.Extensions != nil {
+		if node := op.Extensions.GetOrZero("x-deprecation"); node != nil {
+			_ = node.Decode(&details)
+		}
+	}
+	var parts []string
+	if op.Deprecated != nil && *op.Deprecated {
+		parts = append(parts, "Deprecated.")
+	}
+	if description := strings.Join(strings.Fields(details["description"]), " "); description != "" {
+		parts = append(parts, html.EscapeString(description))
+	}
+	if date := strings.TrimSpace(details["date"]); date != "" {
+		parts = append(parts, "Deprecation on "+html.EscapeString(date)+".")
+	}
+	if sunset := strings.TrimSpace(details["sunset"]); sunset != "" {
+		parts = append(parts, "Sunset on "+html.EscapeString(sunset)+".")
+	}
+	if successor := strings.TrimSpace(details["successor-version"]); successor != "" {
+		parts = append(parts, "Use "+html.EscapeString(successor)+" instead.")
+	}
+	if documentation := strings.TrimSpace(details["documentation"]); documentation != "" {
+		parts = append(parts, `<see href="`+html.EscapeString(documentation)+`">Documentation</see>`)
+	}
+	return strings.Join(parts, " ")
 }
 
 func methodNameFromExtension(op *v3.Operation) string {
