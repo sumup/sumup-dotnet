@@ -30,19 +30,19 @@ internal sealed class ApiClient
         };
     }
 
-    internal void ReportDeprecation(string operationId, HttpResponseHeaders headers)
+    internal void ReportDeprecation(HttpResponseHeaders headers)
     {
         var logger = _options.Logger;
-        if (logger is null || DeprecationNotice.Parse(headers) is not { } notice)
-        {
-            return;
-        }
-
         try
         {
-            logger.LogWarning(new EventId(1, "sumup.api.deprecation"),
-                "API deprecation for {OperationId}. Deprecated at {DeprecatedAt:O}, sunset at {SunsetAt:O}, successor {SuccessorVersion}, documentation {Documentation}",
-                operationId, notice.DeprecatedAt, notice.SunsetAt, notice.SuccessorVersion, notice.Documentation);
+            if (logger?.IsEnabled(LogLevel.Warning) != true || DeprecationNotice.Parse(headers) is not { } notice)
+            {
+                return;
+            }
+
+            logger.LogWarning(
+                "SumUp API deprecation notice. Deprecation date {DeprecatedAt:O}, sunset date {SunsetAt:O}, replacement {SuccessorVersion}, documentation {Documentation}",
+                notice.DeprecatedAt, notice.SunsetAt, notice.SuccessorVersion, notice.Documentation);
         }
         catch (Exception)
         {

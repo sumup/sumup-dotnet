@@ -48,7 +48,7 @@ public sealed partial class ReaderSettingsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("GetReaderSettings", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -110,7 +110,7 @@ public sealed partial class ReaderSettingsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("GetReaderSettings", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -177,7 +177,7 @@ public sealed partial class ReaderSettingsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("UpdateReaderSettings", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -249,7 +249,7 @@ public sealed partial class ReaderSettingsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("UpdateReaderSettings", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

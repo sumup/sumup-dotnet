@@ -48,7 +48,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("GetSaleV10", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -115,7 +115,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("GetSaleV10", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -184,7 +184,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("ListSalesV10", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -253,7 +253,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("ListSalesV10", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -323,7 +323,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("SearchSalesV10", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -393,7 +393,7 @@ public sealed partial class SalesClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("SearchSalesV10", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

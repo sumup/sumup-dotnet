@@ -48,7 +48,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("CreateCustomer", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -114,7 +114,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("CreateCustomer", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -181,7 +181,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("DeactivatePaymentInstrument", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -246,7 +246,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("DeactivatePaymentInstrument", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -309,7 +309,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("GetCustomer", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -369,7 +369,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("GetCustomer", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -429,7 +429,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("ListPaymentInstruments", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -489,7 +489,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("ListPaymentInstruments", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -554,7 +554,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("UpdateCustomer", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -619,7 +619,7 @@ public sealed partial class CustomersClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("UpdateCustomer", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

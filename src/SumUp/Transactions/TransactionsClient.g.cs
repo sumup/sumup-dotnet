@@ -53,7 +53,7 @@ public sealed partial class TransactionsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("GetTransactionV2.1", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -114,7 +114,7 @@ public sealed partial class TransactionsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("GetTransactionV2.1", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -184,7 +184,7 @@ public sealed partial class TransactionsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("ListTransactionsV2.1", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -254,7 +254,7 @@ public sealed partial class TransactionsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("ListTransactionsV2.1", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -316,7 +316,7 @@ public sealed partial class TransactionsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("RefundTransaction", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -393,7 +393,7 @@ public sealed partial class TransactionsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("RefundTransaction", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

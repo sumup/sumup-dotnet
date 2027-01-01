@@ -17,7 +17,7 @@ internal sealed record DeprecationNotice(
     {
         DateTimeOffset? deprecatedAt = null;
         if (headers.TryGetValues("Deprecation", out var dates) &&
-            dates.FirstOrDefault() is { } date && date.StartsWith('@') &&
+            dates.FirstOrDefault() is { } date && Regex.IsMatch(date, @"\A@-?[0-9]{1,15}\z") &&
             long.TryParse(date.AsSpan(1), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var seconds) &&
             seconds >= DateTimeOffset.MinValue.ToUnixTimeSeconds() && seconds <= DateTimeOffset.MaxValue.ToUnixTimeSeconds())
         {

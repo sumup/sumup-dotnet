@@ -48,7 +48,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("CreateCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -114,7 +114,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("CreateCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -184,7 +184,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("CreateApplePaySession", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -244,7 +244,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("CreateApplePaySession", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -299,7 +299,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("DeactivateCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -359,7 +359,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("DeactivateCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -419,7 +419,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("GetCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -474,7 +474,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("GetCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -530,7 +530,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("ListCheckouts", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -581,7 +581,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("ListCheckouts", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -635,7 +635,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("GetPaymentMethods", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -689,7 +689,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("GetPaymentMethods", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -744,7 +744,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("ProcessCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -814,7 +814,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("ProcessCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -884,7 +884,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).GetAwaiter().GetResult();
 
-            _client.ReportDeprecation("UpdateCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null
@@ -944,7 +944,7 @@ public sealed partial class CheckoutsClient
                 HttpCompletionOption.ResponseHeadersRead,
                 effectiveCancellationToken).ConfigureAwait(false);
 
-            _client.ReportDeprecation("UpdateCheckout", response.Headers);
+            _client.ReportDeprecation(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 var responseBody = response.Content is null

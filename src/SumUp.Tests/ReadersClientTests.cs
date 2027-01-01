@@ -50,7 +50,7 @@ public class ReadersClientTests
     public async Task List_LogsEachSyncAndAsyncResponseWhenConfigured()
     {
         var logger = new RecordingLogger();
-        var headers = new Dictionary<string, string> { ["Deprecation"] = "invalid" };
+        var headers = new Dictionary<string, string>();
         using var httpClient = new HttpClient(new RecordingHttpMessageHandler(_ =>
         {
             var response = new HttpResponseMessage(HttpStatusCode.OK)
@@ -71,14 +71,21 @@ public class ReadersClientTests
 
         Assert.Null(client.Options.Logger);
         client.Options.Logger = logger;
-        client.Readers.List("first");
+        foreach (var invalid in new[] { "invalid", "@+1798761600", "@0000001798761600" })
+        {
+            headers["Deprecation"] = invalid;
+            client.Readers.List("first");
+        }
+        Assert.Empty(logger.Messages);
+
         headers["Deprecation"] = "@1798761600";
         headers["Link"] = "</next>; rel=\"next\", </v2>; rel=\"successor-version\", </guide>; rel=\"deprecation\"";
         client.Readers.List("second");
         await client.Readers.ListAsync("third");
         Assert.Equal(2, logger.Messages.Count);
         Assert.Equal(logger.Messages[0], logger.Messages[1]);
-        Assert.Contains("ListReaders", logger.Messages[0]);
+        Assert.StartsWith("SumUp API deprecation notice.", logger.Messages[0]);
+        Assert.DoesNotContain("second", logger.Messages[0]);
         Assert.Contains("2027-01-01", logger.Messages[0]);
         Assert.Contains("/v2", logger.Messages[0]);
         Assert.Contains("/guide", logger.Messages[0]);
@@ -87,7 +94,12 @@ public class ReadersClientTests
         await client.Readers.ListAsync("fourth");
         Assert.Contains("2027-07-01", logger.Messages[2]);
 
+        logger.MinimumLevel = LogLevel.Error;
+        await client.Readers.ListAsync("filtered");
+        Assert.Equal(3, logger.Messages.Count);
+
         client.Options.Logger = null;
+        logger.MinimumLevel = LogLevel.Warning;
         client.Readers.List("fifth");
         Assert.Equal(3, logger.Messages.Count);
     }
@@ -95,12 +107,13 @@ public class ReadersClientTests
     private sealed class RecordingLogger : ILogger
     {
         public List<string> Messages { get; } = new();
+        public LogLevel MinimumLevel { get; set; } = LogLevel.Warning;
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
-        public bool IsEnabled(LogLevel logLevel) => true;
+        public bool IsEnabled(LogLevel logLevel) => logLevel >= MinimumLevel;
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
             Func<TState, Exception?, string> formatter)
         {
-            if (logLevel == LogLevel.Warning && eventId.Name == "sumup.api.deprecation")
+            if (logLevel == LogLevel.Warning)
             {
                 Messages.Add(formatter(state, exception));
             }
